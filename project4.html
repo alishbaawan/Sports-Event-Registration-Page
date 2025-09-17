@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sports Event Registration & Scoreboard</title>
+  <!-- Font Awesome CDN for social icons in footer -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Theme Colors */
+    :root {
+      --primary-color: #7b3481; /* Dark Blue */
+      --secondary-color: #ad3eb8; /* Blue */
+      --accent-color: #f59e0b; /* Amber */
+      --background-color: #f3f4f6; /* Light Gray */
+      --text-color: #111827; /* Dark Gray */
+      --card-bg-gradient1: #972aa5;
+      --card-bg-gradient2: #ab4bb8;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: var(--primary-color);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgb(30 58 138 / 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    nav a:hover,
+    nav a:focus {
+      background-color: var(--secondary-color);
+      outline: none;
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex-grow: 1;
+    }
+
+    /* Home Section */
+    #home {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    #home img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgb(37 99 235 / 0.3);
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+    #home img:hover {
+      transform: scale(1.03);
+    }
+    #home h1 {
+      margin: 1rem 0 0.5rem;
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+    }
+    #home p {
+      font-size: 1.2rem;
+      color: #374151;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Events List */
+    #events {
+      margin-bottom: 3rem;
+    }
+    #events h2 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    #events ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 0;
+    }
+    #events li {
+      background-color: white;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      color: var(--secondary-color);
+      box-shadow: 0 4px 12px rgb(37 99 235 / 0.15);
+      cursor: default;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+    #events li:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgb(37 99 235 / 0.3);
+    }
+
+    /* Registration Form */
+    #register {
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      background-color: white;
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgb(37 99 235 / 0.15);
+      transition: box-shadow 0.3s ease;
+    }
+    #register:hover {
+      box-shadow: 0 12px 32px rgb(37 99 235 / 0.25);
+    }
+    #register h2 {
+      text-align: center;
+      color: var(--primary-color);
+      margin-bottom: 2rem;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    form label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+    form input, form select {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 1.4rem;
+      border: 1.8px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    form input:focus, form select:focus {
+      border-color: var(--secondary-color);
+      outline: none;
+      box-shadow: 0 0 8px rgb(37 99 235 / 0.3);
+    }
+    form button {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: var(--secondary-color);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+    form button:hover {
+      background-color: var(--primary-color);
+    }
+
+    /* Scoreboard Section */
+    #scoreboard {
+      margin-bottom: 3rem;
+    }
+    #scoreboard h2 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    #searchBar {
+      max-width: 320px;
+      margin: 0 auto 1.5rem;
+      display: block;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      border: 1.8px solid #cbd5e1;
+      border-radius: 8px;
+      transition: border-color 0.3s ease;
+    }
+    #searchBar:focus {
+      border-color: var(--secondary-color);
+      outline: none;
+      box-shadow: 0 0 8px rgb(37 99 235 / 0.3);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 auto;
+      box-shadow: 0 8px 24px rgb(37 99 235 / 0.15);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.85rem 1.2rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 1rem;
+      background-color: white;
+    }
+    th {
+      background-color: var(--secondary-color);
+      color: white;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    tbody tr:nth-child(even) td {
+      background-color: #f9fafb;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Leaderboard Section */
+    #leaderboard {
+      margin-bottom: 3rem;
+    }
+    #leaderboard h2 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+    .card {
+      flex: 1 1 160px;
+      max-width: 200px;
+      background: linear-gradient(135deg, var(--card-bg-gradient1), var(--card-bg-gradient2));
+      color: white;
+      padding: 1.5rem 1.2rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgb(37 99 235 / 0.3);
+      text-align: center;
+      cursor: default;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    .card:hover {
+      transform: scale(1.07);
+      box-shadow: 0 16px 40px rgb(37 99 235 / 0.5);
+    }
+    .card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .card p {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      #events ul {
+        flex-direction: column;
+        align-items: center;
+      }
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+      .card {
+        max-width: 90%;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      box-shadow: 0 -2px 8px rgb(30 58 138 / 0.3);
+      margin-top: auto;
+    }
+    footer .social-icons {
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+    footer .social-icons a {
+      color: white;
+      font-size: 1.3rem;
+      transition: color 0.3s ease;
+    }
+    footer .social-icons a:hover,
+    footer .social-icons a:focus {
+      color: var(--accent-color);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#register">Register</a>
+    <a href="#scoreboard">Scoreboard</a>
+    <a href="#leaderboard">Leaderboard</a>
+  </nav>
+
+  <section id="home" class="container">
+    <img src="https://t3.ftcdn.net/jpg/02/87/04/00/360_F_287040077_U2ckmhpzeyqDHiybj0dfCfX6NRCEKdoe.jpg" alt="Sports Event Banner" />
+    <h1>Welcome to the Sports Event 2025</h1>
+    <p>Join us for an exciting series of sports competitions including Cricket, Football, Volleyball, and more! Register now to participate and showcase your talent.</p>
+  </section>
+
+  <section id="events" class="container">
+    <h2>Events List</h2>
+    <ul id="eventsList">
+      <li>Cricket</li>
+      <li>Football</li>
+      <li>Volleyball</li>
+      <li>Basketball</li>
+      <li>Badminton</li>
+    </ul>
+  </section>
+
+  <section id="register" class="container">
+    <h2>Register for an Event</h2>
+    <form id="registrationForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="rollno">Roll No</label>
+      <input type="text" id="rollno" name="rollno" required />
+
+      <label for="year">Year</label>
+      <input type="number" id="year" name="year" min="1" max="5" required />
+
+      <label for="contact">Contact</label>
+      <input type="tel" id="contact" name="contact" pattern="[0-9]{10}" placeholder="10 digit number" required />
+
+      <label for="event">Select Event</label>
+      <select id="event" name="event" required>
+        <option value="" disabled selected>Select an event</option>
+        <option value="Cricket">Cricket</option>
+        <option value="Football">Football</option>
+        <option value="Volleyball">Volleyball</option>
+        <option value="Basketball">Basketball</option>
+        <option value="Badminton">Badminton</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <section id="scoreboard" class="container">
+    <h2>Live Match Scoreboard</h2>
+    <input type="text" id="searchBar" placeholder="Search events..." />
+    <table>
+      <thead>
+        <tr>
+          <th>Match</th>
+          <th>Team A</th>
+          <th>Score A</th>
+          <th>Team B</th>
+          <th>Score B</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="scoreboardBody">
+        <!-- Rows will be inserted by JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <section id="leaderboard" class="container">
+    <h2>Leaderboard</h2>
+    <div class="cards" id="leaderboardCards">
+      <!-- Cards inserted by JS -->
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2025 Sports Event. All rights reserved.</div>
+    <div class="social-icons" aria-label="Social media links">
+      <a href="#" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </footer>
+  <script>
+    // Registration form submit
+    const form = document.getElementById('registrationForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Registration Successful!');
+      form.reset();
+    });
+
+    // Static match data for scoreboard
+    const matches = [
+      { match: "Cricket Final", teamA: "Team Blue", scoreA: 250, teamB: "Team Red", scoreB: 245, status: "Finished" },
+      { match: "Football Semi", teamA: "Team Eagles", scoreA: 2, teamB: "Team Tigers", scoreB: 3, status: "Running" },
+      { match: "Volleyball Qualifier", teamA: "Team Spikers", scoreA: 18, teamB: "Team Smashers", scoreB: 21, status: "Running" },
+      { match: "Basketball Finals", teamA: "Team Hoopers", scoreA: 89, teamB: "Team Dunkers", scoreB: 92, status: "Finished" },
+      { match: "Badminton Match", teamA: "Team Smash", scoreA: 21, teamB: "Team Rally", scoreB: 19, status: "Finished" }
+    ];
+
+    // Leaderboard data
+    const leaderboard = [
+      { sport: "Cricket", wins: 5, color1: "#2563eb", color2: "#3b82f6" },
+      { sport: "Football", wins: 3, color1: "#16a34a", color2: "#4ade80" },
+      { sport: "Volleyball", wins: 4, color1: "#f59e0b", color2: "#fde68a" },
+      { sport: "Basketball", wins: 2, color1: "#dc2626", color2: "#fca5a5" },
+      { sport: "Badminton", wins: 6, color1: "#7c3aed", color2: "#c4b5fd" }
+    ];
+
+    // Populate scoreboard table
+    const scoreboardBody = document.getElementById('scoreboardBody');
+    function renderScoreboard(filter = "") {
+      scoreboardBody.innerHTML = "";
+      const filteredMatches = matches.filter(m => m.match.toLowerCase().includes(filter.toLowerCase()));
+      if(filteredMatches.length === 0) {
+        scoreboardBody.innerHTML = `<tr><td colspan="6">No matches found.</td></tr>`;
+        return;
+      }
+      filteredMatches.forEach(m => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${m.match}</td>
+          <td>${m.teamA}</td>
+          <td>${m.scoreA}</td>
+          <td>${m.teamB}</td>
+          <td>${m.scoreB}</td>
+          <td style="color: ${m.status === 'Running' ? 'green' : 'gray'}; font-weight: bold;">${m.status}</td>
+        `;
+        scoreboardBody.appendChild(tr);
+      });
+    }
+    renderScoreboard();
+
+    // Search bar filter
+    const searchBar = document.getElementById('searchBar');
+    searchBar.addEventListener('input', e => {
+      renderScoreboard(e.target.value);
+    });
+
+    // Populate leaderboard cards
+    const leaderboardCards = document.getElementById('leaderboardCards');
+    leaderboard.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.background = `linear-gradient(135deg, ${item.color1}, ${item.color2})`;
+      card.innerHTML = `
+        <h3>${item.sport}</h3>
+        <p>Total Wins: ${item.wins}</p>
+      `;
+      leaderboardCards.appendChild(card);
+    });
+  </script>
+</body>
+</html>
